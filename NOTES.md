@@ -1,0 +1,17 @@
+# Notes
+
+## Project goal
+Build a job market platform: Rust collector, Python processor, Kafka, lakehouse (Parquet/Delta), Airflow, Spark and dbt, AI extraction and search, FastAPI, Streamlit, Kubernetes, CI/CD. Free tools only.
+
+## Daily time
+4h project, 6 days a week. No AI-learning or interview-prep blocks in this plan; I follow my own playlists for those. The day-by-day plan is in docs/daily-plan.md.
+
+## Current week
+Week 1: setup, Git and Docker basics, Python exercises (see exercises/week1).
+
+## Decisions (one line each: what and why)
+- Second microservice is Python, not Java (my choice, Dec 2026).
+
+## Learning log (two lines per AI tool or concept: what worked, what did not)
+
+## Interview stories

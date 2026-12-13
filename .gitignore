@@ -1,0 +1,10 @@
+.env
+*.pyc
+__pycache__/
+.venv/
+target/
+.idea/
+.vscode/
+.DS_Store
+data/
+*.parquet

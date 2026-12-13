@@ -1,0 +1,7 @@
+[
+  {"id": "1", "title": "Data Engineer", "city": "Gothenburg", "skills": ["Python", "SQL", "Azure"]},
+  {"id": "2", "title": "Data Analyst", "city": "Stockholm", "skills": ["SQL", "Power BI"]},
+  {"id": "3", "title": "Data Engineer", "city": "Malmo", "skills": ["Spark", "Python", "Kafka"]},
+  {"id": "1", "title": "Data Engineer", "city": "Gothenburg", "skills": ["Python", "SQL", "Azure"]},
+  {"id": "4", "title": "ML Engineer", "city": "Stockholm", "skills": ["Python", "PyTorch"]}
+]
