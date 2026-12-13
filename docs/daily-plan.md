@@ -78,21 +78,21 @@ By day 22, ads flow from the JobTech API through Rust and Python services and Ka
 | 5 | Thu 17 Dec | Python exercises: remove duplicates, save to CSV. Read the JobTech docs, call the search endpoint once, save a sample response | Sample response saved in `data/` (not committed) |
 | 6 | Fri 18 Dec | Install the Rust toolchain. Create the collector project in `services/collector-rust` | `cargo run` prints hello |
 | 7 | Sat 19 Dec | Write `docs/architecture.md` with the diagram and ad fields. Draft the Avro schema for an ad | Schema file is committed |
-| 8 | Mon 21 Dec | Collector fetches one page of ads from JobTech and prints the JSON | Ads print in the terminal |
+| 8 | Mon 21 Dec | Collector fetches one page of ads from JobTech and prints the JSON. Ownership exercise: parse one ad into a struct, pass it by reference and by move, and fix the compiler errors yourself | Ads print in the terminal |
 | 9 | Tue 22 Dec | Collector adds pagination, config from environment variables, and saves ads to a JSONL file. Use tokio for async HTTP and serde structs for the ad fields | 1,000 ads saved to a file |
-| 10 | Wed 23 Dec | Collector adds timeouts, retries with backoff and a rate limiter, with a custom error type (thiserror). Write unit tests with cargo test | Tests pass |
+| 10 | Wed 23 Dec | Collector adds timeouts, retries with backoff and a rate limiter, with a custom error type (thiserror). Make the retry policy a trait with generics. Write unit tests with cargo test | Tests pass |
 | 11 | Sat 26 Dec (light, 2 hours) | Write a multi-stage collector Dockerfile (small final image) and a README section | Image builds |
 | 12 | Mon 28 Dec | Collector publishes ads to the `raw-ads` topic as JSON, using the rdkafka crate | Ads show in Kafka UI |
 | 13 | Tue 29 Dec | Add the Schema Registry and switch the messages to Avro | Avro messages decode correctly |
-| 14 | Wed 30 Dec | Collector skips ads it has already seen and fetches only new or changed ones. Keep the content hashes in a local SQLite file and fetch pages concurrently with a bounded number of tasks | A second run sends only changes |
+| 14 | Wed 30 Dec | Collector skips ads it has already seen and fetches only new or changed ones. Keep the content hashes in a local SQLite file and fetch pages concurrently with a bounded number of tasks. Remove unneeded clones and share the config and seen-ads state with Arc | A second run sends only changes |
 | 15 | Thu 31 Dec | Run the collector on a schedule in Compose, with JSON logs (tracing crate), a health and metrics endpoint (axum) and graceful shutdown on SIGTERM | It runs unattended |
-| 16 | Sat 2 Jan | 24-hour test run. Fix crashes and write ads per hour in `NOTES.md` | 24 hours without a crash |
+| 16 | Sat 2 Jan | 24-hour test run. Watch the collector's memory use (docker stats) and check it stays flat. Fix crashes and write ads per hour and memory use in `NOTES.md` | 24 hours without a crash |
 | 17 | Mon 4 Jan | Python processor skeleton in `services/processor-python`: async Kafka consumer, config, logging | It reads `raw-ads` and prints |
 | 18 | Tue 5 Jan | Validate ads with Pydantic and normalise dates, regions and titles. Send invalid ads to a dead letter topic | Bad ads land in the dead letter topic |
 | 19 | Wed 6 Jan | Change detection and idempotency using ad ID plus a content hash. Publish to `clean-ads` | Reprocessing the same ad gives no duplicate |
 | 20 | Thu 7 Jan | Bounded queue for backpressure, graceful shutdown, health endpoint and retries | Stopping the service loses no messages |
 | 21 | Fri 8 Jan | Unit and integration tests with pytest. Add a GitHub Actions workflow for clippy, rustfmt, cargo test and pytest on both services | CI is green |
-| 22 | Sat 9 Jan | Dockerfile for the processor. Compose runs the collector, processor and Kafka together. Update README and `NOTES.md`; review month 1 | The whole flow runs with one command |
+| 22 | Sat 9 Jan | Write docs/services.md: for each service, what it owns, reads and writes, and what happens when the other side is down. Dockerfile for the processor. Compose runs the collector, processor and Kafka together. Update README and `NOTES.md`; review month 1 | The whole flow runs with one command |
 
 ## Month 2: storage, big data, AI extraction, search (days 23 to 46)
 
@@ -111,7 +111,7 @@ By day 46, ads are stored in open formats, transformed with Spark and dbt, enric
 | 31 | Wed 20 Jan | Set up dbt Core. Write staging and mart models, for example skills by week | `dbt run` passes |
 | 32 | Thu 21 Jan | Add dbt tests and data quality checks: not null, unique, freshness | Checks run and catch a planted error |
 | 33 | Fri 22 Jan | An Airflow DAG runs Spark, dbt and the quality checks every day | The DAG is green end to end |
-| 34 | Sat 23 Jan | Generate synthetic ads up to 5 to 10 million rows. Run Spark and dbt on them and tune partitioning | Runtimes are recorded in `NOTES.md` |
+| 34 | Sat 23 Jan | Write a Rust generator for synthetic ads, up to 5 to 10 million rows, and compare its speed with a Python version. Run Spark and dbt on them and tune partitioning | Runtimes are recorded in `NOTES.md` |
 | 35 | Mon 25 Jan | Label 100 ads by hand: skills, seniority, language level. Define the extraction JSON schema | 100 labelled ads in `evals/` |
 | 36 | Tue 26 Jan | Label 100 more. Write the eval script with precision and recall per field. Add a simple keyword baseline | Baseline score is recorded |
 | 37 | Wed 27 Jan | Build the extraction service: prompt, schema-validated JSON, retries. Use a local model through Ollama, with the provider set in config | It works on 20 ads |
@@ -137,12 +137,12 @@ By day 76, the platform has an API, an assistant with evals, a dashboard, monito
 | 50 | Thu 11 Feb | Add API key or JWT authentication and rate limiting with Redis | Too many requests return 429 |
 | 51 | Fri 12 Feb | Cache hot endpoints in Redis, version routes under `/v1`, check the OpenAPI docs | Repeated calls are faster |
 | 52 | Sat 13 Feb | Dockerfile and Compose for the API. Add a k6 load test and record a baseline | Requests per second and latency are recorded |
-| 53 | Mon 15 Feb | CV-to-jobs matching endpoint: rank ads for a CV text and explain matches only from the ad and CV text | Ranked matches come back with reasons |
-| 54 | Tue 16 Feb | Define the assistant's read-only tools: trends, search, CV match | Each tool works on its own |
+| 53 | Mon 15 Feb | CV-to-jobs matching endpoint: rank ads for a CV text and explain matches only from the ad and CV text. The API calls the enrichment service over HTTP with a timeout and a retry | Ranked matches come back with reasons |
+| 54 | Tue 16 Feb | Define the assistant's read-only tools: trends, search, CV match. Expose them through a small MCP server | Each tool works on its own |
 | 55 | Wed 17 Feb | Write the agent loop yourself: model call, tool call, result, answer, with a step limit | It answers 5 test questions |
 | 56 | Thu 18 Feb | Add retrieval with citations, an "I don't know" answer, and simple memory such as the chosen region | Answers cite ads |
 | 57 | Fri 19 Feb | Guardrails: validate tool arguments, keep tools read-only, test 10 ads with planted instructions (prompt injection) | Injection tests pass |
-| 58 | Sat 20 Feb | Write 40 assistant test questions. Add an LLM judge and check it against your own labels | Eval scores are recorded |
+| 58 | Sat 20 Feb | Write 40 assistant test questions and 10 failure-case tests (loops, wrong tool, empty results); record how the agent handles them. Add an LLM judge and check it against your own labels | Eval scores are recorded |
 | 59 | Mon 22 Feb | Streamlit app skeleton and the trends page with charts | Charts load from the API |
 | 60 | Tue 23 Feb | Add the search page and the CV match page | Both pages work |
 | 61 | Wed 24 Feb | Add the assistant chat page with citations and error states | A question gets a cited answer |

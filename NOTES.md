@@ -17,3 +17,6 @@ Week 1: setup, Git and Docker basics, Python exercises (see exercises/week1).
 ## Interview stories
 
 Day1:setup python ,git , simple exercise
+
+## Progress
+- Day 1 done (Sun 13 Dec 2026). Next: day 2 (Mon 14 Dec), see docs/daily-plan.md.
