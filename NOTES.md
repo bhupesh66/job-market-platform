@@ -15,3 +15,5 @@ Week 1: setup, Git and Docker basics, Python exercises (see exercises/week1).
 ## Learning log (two lines per AI tool or concept: what worked, what did not)
 
 ## Interview stories
+
+Day1:setup python ,git , simple exercise
