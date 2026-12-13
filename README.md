@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Job Market Intelligence Platform
 
 Collects Swedish job ads, turns them into structured data with AI, and serves trends, search and CV matching.
@@ -20,3 +21,6 @@ The day-by-day plan is docs/daily-plan.md (76 days, 13 Dec 2026 to 13 Mar 2027).
 
 ## Run it
 Not yet. This section grows as each part is built.
+=======
+# job-market-platform
+>>>>>>> 23cbbdecc7cb054e183a9ce2084509fbca9fed17
