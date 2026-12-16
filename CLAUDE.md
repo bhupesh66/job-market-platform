@@ -16,3 +16,24 @@ I am learning. I can read code but find it hard to write from a blank screen.
 - The day-by-day plan is in docs/daily-plan.md. It is the only source of truth for what to do each day. Read it when I say "day N".
 - The plan is project only, 4 hours a day. There are no AI-learning or interview-prep blocks.
 - Ignore any older mention of 2h AI learning or 2h interview prep.
+
+## Claude Code features to learn (use them in the project)
+- I want to learn all the Claude Code features while building this project. Teach each one on the day the project needs it. Do not change docs/daily-plan.md for this.
+- On a day listed below, remind me at the start of the day, in 3 short sentences, then guide me hands-on. After it works, add one line to NOTES.md under "Claude Code features".
+- Skills already in `.claude/skills/`: `daily-project-check` (when I say "day done") and `coding-agent-feature-of-the-day` (when I say "feature of the day").
+
+| Project day | Feature | What we do |
+|---|---|---|
+| Now | CLAUDE.md and 2 skills | Done. I say "day done" each evening. |
+| Day 3 | Plan mode | Make a plan for Docker Compose first, read it, then approve. |
+| Day 6 | Hook | Run `ruff` automatically after each edit (`.claude/settings.json`). |
+| Day 9 | Hook for Rust | Add `cargo fmt` to the hook when the collector starts. |
+| Day 12 | Custom command | Make `/run-tests` (Python and Rust tests) in `.claude/commands/`. |
+| Day 16 | Subagent | "Code reviewer" for Rust: needless `.clone()`, memory problems. |
+| Day 21 | CI | GitHub Actions runs tests on every push (already in the plan). |
+| Day 22 | Skill | "Add a new service" skill that follows `docs/services.md`. |
+| Day 34 | Subagent | "Data quality checker" for the fake ads data. |
+| Day 54 | MCP | Build a small MCP server for the read-only tools (already in the plan). |
+| Day 58 | Subagent | "Test writer" for the 10 agent failure cases. |
+| Days 65-70 | CI + headless mode | Claude reviews each pull request in GitHub Actions. |
+| Last week | Plugin | Bundle my skills, commands and hooks into one plugin. |
