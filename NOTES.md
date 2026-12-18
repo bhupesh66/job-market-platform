@@ -27,3 +27,11 @@ run succesfully checked it on kafka ui.
 
 Day 4 built: Python producer sends 5 ads to raw-ads; consumer reads and prints them. Lag 0 in Kafka UI.
 Day 4 blocked: unfilled ____ blanks, stray ; after poll, topic typo "aw-ads". Learned: topic stores data, consumer only reads; offsets per group.
+
+Day 5 done (Thu 17 Dec 2026):
+- exercises/day5_dedup.py: read ads.json, removed duplicate ads by "id" using a set, saved the clean ads to data/ads_clean.csv with csv.DictWriter. The skills list is joined into one text with ", ".
+- exercises/day5_api.py: called the JobTech search API once (q="data engineer", limit=5, no API key) with requests, printed each headline, saved the full response to data/jobtech_sample.json (data/ is in .gitignore, so not committed).
+- The response is a dictionary. The ads are in the "hits" list. "total" is a dictionary like {"value": 79}.
+- Useful ad fields for the collector (project day 8): id, headline, description, employer, occupation, workplace_address, webpage_url, application_deadline.
+- Learned: always set a timeout on requests. To do next time: add response.raise_for_status() so errors are not hidden. The API stops at offset 2000, so narrow the search instead of paging further.
+- Committed as "Day 5: dedup, CSV, JobTech API sample".
