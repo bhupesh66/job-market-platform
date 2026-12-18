@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && .venv/bin/ruff check --fix . ; .venv/bin/ruff format .",
+            "timeout": 30,
+            "statusMessage": "ruff: lint + format"
+          }
+        ]
+      }
+    ]
+  }
+}
