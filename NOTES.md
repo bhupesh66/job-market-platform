@@ -35,3 +35,9 @@ Day 5 done (Thu 17 Dec 2026):
 - Useful ad fields for the collector (project day 8): id, headline, description, employer, occupation, workplace_address, webpage_url, application_deadline.
 - Learned: always set a timeout on requests. To do next time: add response.raise_for_status() so errors are not hidden. The API stops at offset 2000, so narrow the search instead of paging further.
 - Committed as "Day 5: dedup, CSV, JobTech API sample".
+
+Day 6 built: Rust collector skeleton in services/collector-rust (cargo run prints hello). Added a Claude Code hook that runs ruff after every edit.
+Day 6 blocked: cargo not found in the VS Code terminal (old terminal session; fixed by restarting). In Rust every new variable needs `let`.
+
+## Claude Code features
+- Day 6, hook: .claude/settings.json runs `ruff check --fix` and `ruff format` after every Edit or Write by Claude. Tested on a messy file: unused imports removed, spacing fixed.
