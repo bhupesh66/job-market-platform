@@ -1,4 +1,5 @@
 import json
+
 import requests
 
 url = "https://jobsearch.api.jobtechdev.se/search"

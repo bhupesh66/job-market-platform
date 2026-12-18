@@ -17,6 +17,19 @@ I am learning. I can read code but find it hard to write from a blank screen.
 - The plan is project only, 4 hours a day. There are no AI-learning or interview-prep blocks.
 - Ignore any older mention of 2h AI learning or 2h interview prep.
 
+## Code standard (production level)
+- All code I generate or review aims for production quality, at the level of the current day. Explain each choice in one line.
+- Config from environment variables (`.env`). No hard-coded URLs, keys or passwords.
+- Every network call has a timeout. Add retries with backoff from day 10.
+- Handle errors on purpose: catch specific errors, give a clear message. No bare `except:`.
+- Services use logging, not print. Exercises may print.
+- Type hints in Python. In Rust, use `Result` and clear types; no `unwrap()` in services.
+- Small functions, and `if __name__ == "__main__":` in Python scripts.
+- Safe to run twice (idempotent): no duplicate data on a rerun.
+- Tests for core logic.
+- Caching: if the same slow or costly call repeats (API, AI, database), cache it. Built on days 39 (AI results by ad ID) and 51 (Redis for API endpoints).
+- In reviews, point out the production gaps too, not only bugs.
+
 ## Claude Code features to learn (use them in the project)
 - I want to learn all the Claude Code features while building this project. Teach each one on the day the project needs it. Do not change docs/daily-plan.md for this.
 - On a day listed below, remind me at the start of the day, in 3 short sentences, then guide me hands-on. After it works, add one line to NOTES.md under "Claude Code features".
