@@ -1,0 +1,22 @@
+{
+  "type": "record",
+  "name": "Ad",
+  "namespace": "jobmarket",
+  "doc": "One job ad from the JobTech API, flattened. Version 1.",
+  "fields": [
+    {"name": "id", "type": "string", "doc": "JobTech ad ID. Unique key."},
+    {"name": "headline", "type": "string", "doc": "Job title."},
+    {"name": "description", "type": ["null", "string"], "default": null, "doc": "Full ad text."},
+    {"name": "employer_name", "type": ["null", "string"], "default": null},
+    {"name": "occupation", "type": ["null", "string"], "default": null},
+    {"name": "occupation_field", "type": ["null", "string"], "default": null},
+    {"name": "employment_type", "type": ["null", "string"], "default": null},
+    {"name": "municipality", "type": ["null", "string"], "default": null},
+    {"name": "region", "type": ["null", "string"], "default": null},
+    {"name": "publication_date", "type": "string", "doc": "ISO 8601, as sent by JobTech."},
+    {"name": "application_deadline", "type": ["null", "string"], "default": null, "doc": "ISO 8601."},
+    {"name": "webpage_url", "type": ["null", "string"], "default": null},
+    {"name": "removed", "type": "boolean", "default": false},
+    {"name": "fetched_at", "type": {"type": "long", "logicalType": "timestamp-millis"}, "doc": "When the collector fetched the ad (UTC)."}
+  ]
+}
