@@ -5,7 +5,7 @@ description: End-of-day check for the job market platform project. Use when the 
 
 # Daily project check
 
-The user is building the Job Market Intelligence Platform over 90 days to learn Rust, data engineering and agentic AI. He types the code himself and uses free tools only. The plan in `docs/daily-plan.md` is final: never change it unless he asks.
+The user is building the Job Market Intelligence Platform over 76 days (plus an optional week 14) to learn data engineering, backend and agentic AI. He types the code himself and uses free tools only. The plan in `docs/daily-plan.md` is final: never change it unless he asks.
 
 ## Steps
 
@@ -13,13 +13,14 @@ The user is building the Job Market Intelligence Platform over 90 days to learn 
 2. List what the plan asked for. Compare it with the files that changed today (`git status`, `git diff --stat`). Say which items are done and which are missing.
 3. Run the checks that fit the day, and show the real output:
    - Python: `pytest` (inside `.venv`), then `ruff check .` if installed.
-   - Rust: `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`.
+   - Types: `mypy` on the service folder, once it is set up (from day 9).
    - Docker: `docker compose ps` if the day uses Compose.
    If a tool is not installed or the day does not need it, skip it and say so.
 4. Review his code in 3 to 5 plain sentences: one thing done well, one to fix. Point to the file and line. Give hints, not full solutions, unless he asks.
 5. Update `NOTES.md` Progress with one line, for example `Day 4 done (Sat 19 Dec).` Add one line on what he learned or what broke. Mark a day done only after he confirms it is done.
 6. Suggest a commit message in the form `Day N: short summary` and the commands `git add`, `git commit`, `git push`. Never commit or push for him unless he asks.
-7. Name tomorrow's task in one sentence.
+7. Concept check: if today has a concept in `docs/backend-concepts.md` (days 7 to 48), ask him to say it back in 2 sentences. Tick it in that file only if he can, and add one line to NOTES.md under "Concepts".
+8. Name tomorrow's task in one sentence.
 
 ## Rules
 
