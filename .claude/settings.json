@@ -9,6 +9,12 @@
             "command": "cd \"$CLAUDE_PROJECT_DIR\" && .venv/bin/ruff check --fix . ; .venv/bin/ruff format .",
             "timeout": 30,
             "statusMessage": "ruff: lint + format"
+          },
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && { out=$(.venv/bin/mypy services/collector 2>&1) || { echo \"$out\" >&2; exit 2; }; }",
+            "timeout": 60,
+            "statusMessage": "mypy: type check"
           }
         ]
       }

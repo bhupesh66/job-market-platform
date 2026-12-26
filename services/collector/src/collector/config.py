@@ -1,23 +1,17 @@
-import os
-from dataclasses import dataclass
+"""Collector settings, read from environment variables or the .env file."""
 
-DEFAULT_TIMEOUT_SECONDS = 10.0
+from pathlib import Path
+
+from pydantic import HttpUrl, PositiveFloat
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-@dataclass(frozen=True)
-class Settings:
-    """Collector settings. Build them with Settings.from_env()."""
+class Settings(BaseSettings):
+    """Each field is filled from the variable with the same name in capitals."""
 
-    jobtech_api_base: str
-    timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS
+    # .env is shared by the whole project, so ignore the lines we do not use
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    @classmethod
-    def from_env(cls) -> "Settings":
-        """Read settings from the environment and fail clearly if one is missing."""
-
-        base = os.environ.get("JOBTECH_API_BASE")
-
-        if not base:
-            raise RuntimeError("JOBTECH_API_BASE is not set. Add it to your .env file.")
-
-        return cls(jobtech_api_base=base.strip("/"))
+    jobtech_api_base: HttpUrl
+    jobtech_timeout_seconds: PositiveFloat = 10.0
+    ads_output_path: Path = Path("data/ads.jsonl")

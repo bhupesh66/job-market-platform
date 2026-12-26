@@ -15,14 +15,16 @@ class JobTechClient:
     """Small wrapper around httpx for the JobTech search endpoint."""
 
     def __init__(self, base_url: str, timeout_seconds: float = 10.0) -> None:
-        self._client = httpx.Client(base_url=base_url, timeout=timeout_seconds)
+        self._client = httpx.AsyncClient(base_url=base_url, timeout=timeout_seconds)
 
-    def fetch_page(self, query: str, limit: int, offset: int = 0) -> dict[str, Any]:
+    async def fetch_page(
+        self, query: str, limit: int, offset: int = 0
+    ) -> dict[str, Any]:
         """Fetch one page of search results as a dict."""
 
         params: dict[str, str | int] = {"q": query, "limit": limit, "offset": offset}
         try:
-            response = self._client.get("/search", params=params)
+            response = await self._client.get("/search", params=params)
             response.raise_for_status()
 
         except httpx.HTTPStatusError as exc:
@@ -37,17 +39,17 @@ class JobTechClient:
         data: dict[str, Any] = response.json()
         return data
 
-    def close(self) -> None:
+    async def close(self) -> None:
         """Close the underlying connection pool."""
-        self._client.close()
+        await self._client.aclose()
 
-    def __enter__(self) -> Self:
+    async def __aenter__(self) -> Self:
         return self
 
-    def __exit__(
+    async def __aexit__(
         self,
         exc_type: type[BaseException] | None,
         exc: BaseException | None,
         tb: TracebackType | None,
     ) -> None:
-        self.close()
+        await self.close()

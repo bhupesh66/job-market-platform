@@ -42,6 +42,11 @@ Day 6 blocked: cargo not found in the VS Code terminal (old terminal session; fi
 Day 8 built: Python collector in services/collector. It fetches one page (10 ads) from JobTech with httpx and turns each ad into a typed JobAd (Pydantic). Run it with `python -m collector`.
 Day 8 bugs fixed: `List` not imported, `self.client` vs `self._client`, `return` inside the loop. Claude made the fixes and wrote the two tests; I still need to practise these.
 
+Day 9 built: the collector downloads 1,000 ads (10 pages of 100) and saves them to data/ads.jsonl, one ad per line. Settings are read from .env with pydantic-settings. The client is async (httpx.AsyncClient).
+Day 9 learned: JobTech allows at most 100 ads per page. "data engineer" has only about 95 ads, so the search is now "utvecklare". Async is not faster yet, because pages are still fetched one after another (day 14 changes that).
+Day 9 blocked: undid __main__.py and models.py by mistake. Commit more often. Claude wrote the day 9 code; I still need to practise it.
+
 ## Claude Code features
 - Day 6, hook: .claude/settings.json runs `ruff check --fix` and `ruff format` after every Edit or Write by Claude. Tested on a messy file: unused imports removed, spacing fixed.
 - Day 8, rules: .claude/rules/python.md holds the Python code standard. It is for Python files only (see `paths` at the top).
+- Day 9, hook: .claude/settings.json also runs `mypy services/collector` after every Edit or Write by Claude. If there is a type mistake, Claude sees it and must fix it.
