@@ -39,5 +39,9 @@ Day 5 done (Thu 17 Dec 2026):
 Day 6 built: Rust collector skeleton in services/collector-rust (cargo run prints hello). Added a Claude Code hook that runs ruff after every edit.
 Day 6 blocked: cargo not found in the VS Code terminal (old terminal session; fixed by restarting). In Rust every new variable needs `let`.
 
+Day 8 built: Python collector in services/collector. It fetches one page (10 ads) from JobTech with httpx and turns each ad into a typed JobAd (Pydantic). Run it with `python -m collector`.
+Day 8 bugs fixed: `List` not imported, `self.client` vs `self._client`, `return` inside the loop. Claude made the fixes and wrote the two tests; I still need to practise these.
+
 ## Claude Code features
 - Day 6, hook: .claude/settings.json runs `ruff check --fix` and `ruff format` after every Edit or Write by Claude. Tested on a messy file: unused imports removed, spacing fixed.
+- Day 8, rules: .claude/rules/python.md holds the Python code standard. It is for Python files only (see `paths` at the top).
