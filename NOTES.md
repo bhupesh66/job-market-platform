@@ -46,7 +46,14 @@ Day 9 built: the collector downloads 1,000 ads (10 pages of 100) and saves them 
 Day 9 learned: JobTech allows at most 100 ads per page. "data engineer" has only about 95 ads, so the search is now "utvecklare". Async is not faster yet, because pages are still fetched one after another (day 14 changes that).
 Day 9 blocked: undid __main__.py and models.py by mistake. Commit more often. Claude wrote the day 9 code; I still need to practise it.
 
+Day 10 built: the collector tries again when the website has a temporary problem (waits 1, 2, then 4 seconds), sends at most 5 requests per second, and has its own error classes. Tests use a fake website that fails on purpose.
+Day 10 learned: try again on a timeout, 429 and 5xx. Do not try again on 400, because our request is wrong. Claude wrote the day 10 code; I still need to practise it.
+
+## Concepts
+- Day 9, HTTP vs HTTPS: HTTPS locks the message on the way, so nobody can read or change it. A login page needs it so that nobody can steal the password and get into another person's account.
+
 ## Claude Code features
 - Day 6, hook: .claude/settings.json runs `ruff check --fix` and `ruff format` after every Edit or Write by Claude. Tested on a messy file: unused imports removed, spacing fixed.
 - Day 8, rules: .claude/rules/python.md holds the Python code standard. It is for Python files only (see `paths` at the top).
 - Day 9, hook: .claude/settings.json also runs `mypy services/collector` after every Edit or Write by Claude. If there is a type mistake, Claude sees it and must fix it.
+- Day 10, permissions: .claude/settings.json stops Claude from reading or changing .env, and makes it ask before git push. Still to do: test it in a new session.

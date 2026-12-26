@@ -5,9 +5,12 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from collector.client import JobTechClient, JobTechError
+from collector.client import JobTechClient
 from collector.config import Settings
+from collector.errors import JobTechError
 from collector.models import JobAd
+from collector.rate_limit import RateLimiter
+from collector.retry import RetryPolicy
 from collector.storage import save_ads
 
 logger = logging.getLogger(__name__)
@@ -59,7 +62,10 @@ async def collect(settings: Settings) -> list[dict[str, Any]]:
     """Open the client, fetch all the pages and close the client again."""
 
     async with JobTechClient(
-        str(settings.jobtech_api_base), settings.jobtech_timeout_seconds
+        base_url=str(settings.jobtech_api_base),
+        timeout_seconds=settings.jobtech_timeout_seconds,
+        retry_policy=RetryPolicy(settings.jobtech_max_attempts),
+        rate_limiter=RateLimiter(settings.jobtech_requests_per_second),
     ) as client:
         return await fetch_all_hits(client, QUERY)
 
@@ -75,8 +81,8 @@ def main() -> None:
     fetched_at = datetime.now(UTC)
     try:
         hits = asyncio.run(collect(settings))
-    except JobTechError:
-        logger.error("Giving up: no ads were fetched")
+    except JobTechError as exc:
+        logger.error("Giving up, no ads were saved: %s", exc)
         raise SystemExit(1) from None
     ads = parse_ads(hits, fetched_at)
     logger.info("Parsed %d of %d ads", len(ads), len(hits))

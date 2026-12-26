@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from pydantic import HttpUrl, PositiveFloat
+from pydantic import HttpUrl, PositiveFloat, PositiveInt
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,4 +14,6 @@ class Settings(BaseSettings):
 
     jobtech_api_base: HttpUrl
     jobtech_timeout_seconds: PositiveFloat = 10.0
+    jobtech_max_attempts: PositiveInt = 4
+    jobtech_requests_per_second: PositiveFloat = 5.0
     ads_output_path: Path = Path("data/ads.jsonl")
